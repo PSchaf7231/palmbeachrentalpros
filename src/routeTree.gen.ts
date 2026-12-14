@@ -10,16 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AlertsUnsubscribeRouteImport } from './routes/alerts.unsubscribe'
+import { Route as ApiAdminRouteImport } from './routes/api.admin'
+import { Route as ApiAlertsRouteImport } from './routes/api.alerts'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
 import { Route as ListingsSlugRouteImport } from './routes/listings.$slug'
+import { Route as ApiAlertsCronRouteImport } from './routes/api.alerts.cron'
+import { Route as ApiAlertsSaveRouteImport } from './routes/api.alerts.save'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -42,6 +53,21 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsUnsubscribeRoute = AlertsUnsubscribeRouteImport.update({
+  id: '/alerts/unsubscribe',
+  path: '/alerts/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminRoute = ApiAdminRouteImport.update({
+  id: '/api/admin',
+  path: '/api/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAlertsRoute = ApiAlertsRouteImport.update({
+  id: '/api/alerts',
+  path: '/api/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListingIdRoute = ListingIdRouteImport.update({
   id: '/listing/$id',
   path: '/listing/$id',
@@ -52,71 +78,121 @@ const ListingsSlugRoute = ListingsSlugRouteImport.update({
   path: '/listings/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAlertsCronRoute = ApiAlertsCronRouteImport.update({
+  id: '/cron',
+  path: '/cron',
+  getParentRoute: () => ApiAlertsRoute,
+} as any)
+const ApiAlertsSaveRoute = ApiAlertsSaveRouteImport.update({
+  id: '/save',
+  path: '/save',
+  getParentRoute: () => ApiAlertsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/alerts': typeof ApiAlertsRouteWithChildren
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
+  '/api/alerts/cron': typeof ApiAlertsCronRoute
+  '/api/alerts/save': typeof ApiAlertsSaveRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/alerts': typeof ApiAlertsRouteWithChildren
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
+  '/api/alerts/cron': typeof ApiAlertsCronRoute
+  '/api/alerts/save': typeof ApiAlertsSaveRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/alerts': typeof ApiAlertsRouteWithChildren
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
+  '/api/alerts/cron': typeof ApiAlertsCronRoute
+  '/api/alerts/save': typeof ApiAlertsSaveRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/alerts/unsubscribe'
+    | '/api/admin'
+    | '/api/alerts'
     | '/listing/$id'
     | '/listings/$slug'
+    | '/api/alerts/cron'
+    | '/api/alerts/save'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/alerts/unsubscribe'
+    | '/api/admin'
+    | '/api/alerts'
     | '/listing/$id'
     | '/listings/$slug'
+    | '/api/alerts/cron'
+    | '/api/alerts/save'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/alerts/unsubscribe'
+    | '/api/admin'
+    | '/api/alerts'
     | '/listing/$id'
     | '/listings/$slug'
+    | '/api/alerts/cron'
+    | '/api/alerts/save'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  AlertsUnsubscribeRoute: typeof AlertsUnsubscribeRoute
+  ApiAdminRoute: typeof ApiAdminRoute
+  ApiAlertsRoute: typeof ApiAlertsRouteWithChildren
   ListingIdRoute: typeof ListingIdRoute
   ListingsSlugRoute: typeof ListingsSlugRoute
 }
@@ -128,6 +204,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -158,6 +241,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts/unsubscribe': {
+      id: '/alerts/unsubscribe'
+      path: '/alerts/unsubscribe'
+      fullPath: '/alerts/unsubscribe'
+      preLoaderRoute: typeof AlertsUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin': {
+      id: '/api/admin'
+      path: '/api/admin'
+      fullPath: '/api/admin'
+      preLoaderRoute: typeof ApiAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/alerts': {
+      id: '/api/alerts'
+      path: '/api/alerts'
+      fullPath: '/api/alerts'
+      preLoaderRoute: typeof ApiAlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/listing/$id': {
       id: '/listing/$id'
       path: '/listing/$id'
@@ -172,15 +276,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/alerts/cron': {
+      id: '/api/alerts/cron'
+      path: '/cron'
+      fullPath: '/api/alerts/cron'
+      preLoaderRoute: typeof ApiAlertsCronRouteImport
+      parentRoute: typeof ApiAlertsRoute
+    }
+    '/api/alerts/save': {
+      id: '/api/alerts/save'
+      path: '/save'
+      fullPath: '/api/alerts/save'
+      preLoaderRoute: typeof ApiAlertsSaveRouteImport
+      parentRoute: typeof ApiAlertsRoute
+    }
   }
 }
 
+interface ApiAlertsRouteChildren {
+  ApiAlertsCronRoute: typeof ApiAlertsCronRoute
+  ApiAlertsSaveRoute: typeof ApiAlertsSaveRoute
+}
+
+const ApiAlertsRouteChildren: ApiAlertsRouteChildren = {
+  ApiAlertsCronRoute: ApiAlertsCronRoute,
+  ApiAlertsSaveRoute: ApiAlertsSaveRoute,
+}
+
+const ApiAlertsRouteWithChildren = ApiAlertsRoute._addFileChildren(
+  ApiAlertsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  AlertsUnsubscribeRoute: AlertsUnsubscribeRoute,
+  ApiAdminRoute: ApiAdminRoute,
+  ApiAlertsRoute: ApiAlertsRouteWithChildren,
   ListingIdRoute: ListingIdRoute,
   ListingsSlugRoute: ListingsSlugRoute,
 }
