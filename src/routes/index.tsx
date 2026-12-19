@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { SearchBox } from "@/components/site/SearchBox";
+import { captureUtm } from "@/lib/lead/tracker";
 import { Phone, Mail, MapPin, Building2, ArrowRight, Shield, Key, Users, Search, DollarSign, MessageSquare } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -76,16 +78,11 @@ const AGENT_FIRST_NAME = "Paul";
 const AGENT_PHONE_FORMATTED = "(561) 255-7285";
 
 function Index() {
+  // Ads usually land here: keep the utm_* values for the lead form.
+  useEffect(() => captureUtm(), []);
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       <main>
-      {/* Brokerage line (required for IDX / FL advertising) */}
-      <div className="w-full bg-navy border-b border-white/10">
-        <p className="max-w-7xl mx-auto px-4 py-1 sm:py-1.5 text-center text-[11px] sm:text-sm font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white">
-          VantaSure Realty
-        </p>
-      </div>
-
       {/* Top Brand Bar — sole identifier, no nav */}
       <div className="w-full border-b border-gold/20 bg-navy/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-2 text-center sm:text-left">

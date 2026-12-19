@@ -1,11 +1,15 @@
 # Palm Beach Rental Pros
 
-> Luxury residential rentals in Palm Beach County with Paul Schafranick — waterfront estates, gated communities, and high-rise living.
+> Seasonal and annual rentals across Palm Beach County, Florida, from Jupiter to Boca Raton, with Paul Schafranick, a licensed Florida real estate professional. Call or text Paul at (561) 255-7285.
 
-Palm Beach Rental Pros is a boutique luxury rental consultancy led by Paul Schafranick. We help renters find homes in Palm Beach County's most prestigious communities: Two City Plaza, Water Club, Alton, Vista Blue, Seven Bridges, Boca Bridges, and The Bristol. Contact: 561-255-7285.
+Palm Beach Rental Pros helps renters find seasonal and annual rentals in Palm Beach County, including Boca Raton, Delray Beach, Boynton Beach, Highland Beach, West Palm Beach, Palm Beach, Palm Beach Gardens, and Jupiter. Listings come from the Beaches MLS and update throughout the day. Renters can save a search to get new matching rentals by email. The fastest way to reach Paul is to call or text (561) 255-7285.
 
 ## Pages
-- [Home](/): Luxury rental search, featured listings, communities served, and contact form.
+- [Home](/): Rental and home search for Palm Beach County, plus how Paul works with renters.
+- [Search](/search?mode=rent): Live Beaches MLS rental search by town, price, beds, and baths.
+- [Listings](/sitemap.xml): Each active rental has its own page at /listings/<address>, with price per month, photos, and call or text buttons.
+- [Privacy Policy](/privacy): How contact information and text messaging consent are handled.
+- [Terms](/terms): Website and SMS terms.
 
 ## Optional
-- [Sitemap](/sitemap.xml): XML sitemap.
+- [Sitemap](/sitemap.xml): XML sitemap of the site and active rental listings.
