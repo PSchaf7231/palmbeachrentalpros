@@ -4,11 +4,6 @@ import type { ReactNode } from "react";
 export function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
-      <div className="w-full bg-navy border-b border-white/10">
-        <p className="max-w-7xl mx-auto px-4 py-1.5 text-center text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-white">
-          VantaSure Realty
-        </p>
-      </div>
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <Link to="/" className="text-sm text-gold hover:text-gold-light">
           Palm Beach Rental Pros

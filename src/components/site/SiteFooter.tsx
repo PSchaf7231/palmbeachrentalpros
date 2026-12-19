@@ -71,7 +71,7 @@ export function SiteFooter() {
               Terms
             </Link>
             <p className="text-xs text-muted-foreground">
-              Licensed Real Estate Professional in the State of Florida
+              Paul Schafranick, Licensed Real Estate Professional in the State of Florida, License SL3016579
             </p>
           </div>
         </div>

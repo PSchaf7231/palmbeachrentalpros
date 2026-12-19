@@ -68,6 +68,8 @@ function toListing(r: Reso): Listing {
     remarks: str(r.PublicRemarks),
     listingBrokerage: str(r.ListOfficeName),
     listingAgent: agent || undefined,
+    propertyType: str(r.PropertyType),
+    standardStatus: str(r.StandardStatus),
   };
 }
 
@@ -229,7 +231,8 @@ export async function sparkSitemapListings(limit = 5000): Promise<Listing[] | nu
     [
       "StandardStatus eq 'Active'",
       "CountyOrParish eq 'Palm Beach'",
-      "PropertyType ne 'Commercial Lease'",
+      // Rentals only (same filter as rent mode), so for-sale homes stay out of sitemap.xml.
+      sparkFilterForMode("rent"),
     ].join(" and "),
   );
   const select = enc(

@@ -11,7 +11,7 @@ import {
   pickAlertListings,
   type AlertListing,
 } from "./criteria";
-import { POSTAL_ADDRESS, REPLY_LINE, renderAlertEmail, SENDER_PHONE } from "./email";
+import { CALL_CTA, POSTAL_ADDRESS, REPLY_LINE, renderAlertEmail, SIGNATURE } from "./email";
 import { adminSessionValid, mintAdminCookie, secretsMatch } from "./session";
 
 const listing = (over: Partial<AlertListing> & Pick<AlertListing, "id">): AlertListing => ({
@@ -240,8 +240,11 @@ describe("alert email", () => {
     );
     assert.match(rendered.text, new RegExp(REPLY_LINE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(rendered.html, /Unsubscribe/);
-    assert.match(rendered.text, /561-255-7285/);
-    assert.equal(SENDER_PHONE, "561-255-7285");
+    assert.ok(rendered.text.includes("Paul Schafranick · Palm Beach Rental Pros"));
+    assert.ok(rendered.text.includes("Call or text (561) 255-7285"));
+    assert.ok(rendered.html.includes('href="tel:+15612557285"'));
+    assert.equal(SIGNATURE, "Paul Schafranick · Palm Beach Rental Pros");
+    assert.equal(CALL_CTA, "Call or text (561) 255-7285");
     assert.match(rendered.text, new RegExp(POSTAL_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(describeCriteria(criteria), /Delray Beach/);
   });

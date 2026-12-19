@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "tsx --test src/lib/alerts/alerts.test.ts",
+    "test": "tsx --test src/lib/alerts/alerts.test.ts src/lib/lead/lead.test.ts",
     "alerts:dry-run": "tsx scripts/alert-dry-run.ts"
   },
   "dependencies": {

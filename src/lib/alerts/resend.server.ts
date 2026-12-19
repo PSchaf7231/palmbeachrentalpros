@@ -19,7 +19,7 @@ export async function sendAlertEmail(input: {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return { ok: false, reason: "not_configured" };
   const from =
-    process.env.ALERTS_FROM?.trim() || "Paul Schafranick <alerts@palmbeachrentalpros.com>";
+    process.env.ALERTS_FROM?.trim() || "Paul Schafranick · Palm Beach Rental Pros <alerts@palmbeachrentalpros.com>";
   const replyTo = process.env.ALERTS_REPLY_TO?.trim() || "paul@palmbeachrentalpros.com";
   try {
     const res = await fetch("https://api.resend.com/emails", {

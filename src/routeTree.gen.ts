@@ -18,6 +18,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AlertsUnsubscribeRouteImport } from './routes/alerts.unsubscribe'
 import { Route as ApiAdminRouteImport } from './routes/api.admin'
 import { Route as ApiAlertsRouteImport } from './routes/api.alerts'
+import { Route as ApiRentalLeadRouteImport } from './routes/api.rental-lead'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
 import { Route as ListingsSlugRouteImport } from './routes/listings.$slug'
 import { Route as ApiAlertsCronRouteImport } from './routes/api.alerts.cron'
@@ -68,6 +69,11 @@ const ApiAlertsRoute = ApiAlertsRouteImport.update({
   path: '/api/alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRentalLeadRoute = ApiRentalLeadRouteImport.update({
+  id: '/api/rental-lead',
+  path: '/api/rental-lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListingIdRoute = ListingIdRouteImport.update({
   id: '/listing/$id',
   path: '/listing/$id',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
   '/api/admin': typeof ApiAdminRoute
   '/api/alerts': typeof ApiAlertsRouteWithChildren
+  '/api/rental-lead': typeof ApiRentalLeadRoute
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
   '/api/alerts/cron': typeof ApiAlertsCronRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
   '/api/admin': typeof ApiAdminRoute
   '/api/alerts': typeof ApiAlertsRouteWithChildren
+  '/api/rental-lead': typeof ApiRentalLeadRoute
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
   '/api/alerts/cron': typeof ApiAlertsCronRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/alerts/unsubscribe': typeof AlertsUnsubscribeRoute
   '/api/admin': typeof ApiAdminRoute
   '/api/alerts': typeof ApiAlertsRouteWithChildren
+  '/api/rental-lead': typeof ApiRentalLeadRoute
   '/listing/$id': typeof ListingIdRoute
   '/listings/$slug': typeof ListingsSlugRoute
   '/api/alerts/cron': typeof ApiAlertsCronRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/alerts/unsubscribe'
     | '/api/admin'
     | '/api/alerts'
+    | '/api/rental-lead'
     | '/listing/$id'
     | '/listings/$slug'
     | '/api/alerts/cron'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/alerts/unsubscribe'
     | '/api/admin'
     | '/api/alerts'
+    | '/api/rental-lead'
     | '/listing/$id'
     | '/listings/$slug'
     | '/api/alerts/cron'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/alerts/unsubscribe'
     | '/api/admin'
     | '/api/alerts'
+    | '/api/rental-lead'
     | '/listing/$id'
     | '/listings/$slug'
     | '/api/alerts/cron'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   AlertsUnsubscribeRoute: typeof AlertsUnsubscribeRoute
   ApiAdminRoute: typeof ApiAdminRoute
   ApiAlertsRoute: typeof ApiAlertsRouteWithChildren
+  ApiRentalLeadRoute: typeof ApiRentalLeadRoute
   ListingIdRoute: typeof ListingIdRoute
   ListingsSlugRoute: typeof ListingsSlugRoute
 }
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/rental-lead': {
+      id: '/api/rental-lead'
+      path: '/api/rental-lead'
+      fullPath: '/api/rental-lead'
+      preLoaderRoute: typeof ApiRentalLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/listing/$id': {
       id: '/listing/$id'
       path: '/listing/$id'
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlertsUnsubscribeRoute: AlertsUnsubscribeRoute,
   ApiAdminRoute: ApiAdminRoute,
   ApiAlertsRoute: ApiAlertsRouteWithChildren,
+  ApiRentalLeadRoute: ApiRentalLeadRoute,
   ListingIdRoute: ListingIdRoute,
   ListingsSlugRoute: ListingsSlugRoute,
 }

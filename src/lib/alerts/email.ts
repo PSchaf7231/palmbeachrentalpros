@@ -7,6 +7,8 @@ export const REPLY_LINE =
 export const SENDER_NAME = "Paul Schafranick";
 export const SENDER_COMPANY = "Palm Beach Rental Pros";
 export const SENDER_PHONE = "561-255-7285";
+export const SIGNATURE = "Paul Schafranick · Palm Beach Rental Pros";
+export const CALL_CTA = "Call or text (561) 255-7285";
 export const POSTAL_ADDRESS = "32 SE 2nd Ave #339, Delray Beach, FL 33444";
 
 function escapeHtml(value: string): string {
@@ -93,9 +95,8 @@ export function renderAlertEmail(input: {
     ]),
     REPLY_LINE,
     "",
-    SENDER_NAME,
-    SENDER_COMPANY,
-    SENDER_PHONE,
+    SIGNATURE,
+    CALL_CTA,
     "",
     `Unsubscribe: ${input.unsubscribeUrl}`,
     POSTAL_ADDRESS,
@@ -127,7 +128,8 @@ export function renderAlertEmail(input: {
         <p style="margin:0 0 16px;">${rent ? "Here are rentals that match your search." : "Here are homes that match your search."}</p>
         ${htmlCards}
         <p style="margin:8px 0 16px;">${escapeHtml(REPLY_LINE)}</p>
-        <p style="margin:0 0 16px;">${escapeHtml(SENDER_NAME)}<br />${escapeHtml(SENDER_COMPANY)}<br />${escapeHtml(SENDER_PHONE)}</p>
+        <p style="margin:0 0 12px;font-weight:bold;">${escapeHtml(SIGNATURE)}</p>
+        <p style="margin:0 0 20px;"><a href="tel:+15612557285" style="display:inline-block;background:#c9a14a;color:#1b2437;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px;">${escapeHtml(CALL_CTA)}</a></p>
         <p style="margin:0 0 8px;font-size:13px;"><a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#8a6d2f;">Unsubscribe</a></p>
         <p style="margin:0;font-size:11px;color:#6b7280;">${escapeHtml(POSTAL_ADDRESS)}</p>
       </td></tr>
