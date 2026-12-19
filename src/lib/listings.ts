@@ -45,6 +45,15 @@ export interface Listing {
   /** Required IDX attribution: listing brokerage. */
   listingBrokerage?: string;
   listingAgent?: string;
+  /** RESO PropertyType, e.g. "Residential Lease" for rentals. */
+  propertyType?: string;
+  /** RESO StandardStatus, e.g. "Active". */
+  standardStatus?: string;
+}
+
+/** True when the MLS record is a rental (Residential Lease). */
+export function isRental(listing: Pick<Listing, "propertyType">): boolean {
+  return listing.propertyType === "Residential Lease";
 }
 
 export interface SearchResult {
